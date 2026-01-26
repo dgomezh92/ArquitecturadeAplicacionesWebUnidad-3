@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+option csharp_namespace = "GraphQLPoligran.Protos";
+
+package producto;
+
+service ProductoService {
+  rpc GetProductos (EmptyP) returns (ProductoList);
+  rpc GetProductoById (IdRequest) returns (ProductoResponse);
+  rpc AddProducto (CreateProductoRequest) returns (ProductoResponse);
+  rpc UpdateProducto (UpdateProductoRequest) returns (ProductoResponse);
+  rpc DeleteProducto (IdRequest) returns (DeleteResponse);
+}
+
+message EmptyP {}
+
+message ProductoResponse {
+  int32 id = 1;
+  string nombre = 2;
+  string descripcion = 3;
+  double precio = 4;
+}
+
+message ProductoList {
+  repeated ProductoResponse productos = 1;
+}
+
+message IdRequest {
+  int32 id = 1;
+}
+
+message CreateProductoRequest {
+  string nombre = 1;
+  string descripcion = 2;
+  double precio = 3;
+}
+
+message UpdateProductoRequest {
+  int32 id = 1;
+  string nombre = 2;
+  string descripcion = 3;
+  double precio = 4;
+}
+
+message DeleteResponse {
+  bool success = 1;
+}
